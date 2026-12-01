@@ -7120,11 +7120,11 @@
   const renderNWCart = L => {
     const b = nwB();
     if (!b) { L.innerHTML = `<div class="cp-empty"><img src="assets/svc-nationwide.webp" alt=""><b>Your Nationwide cart is empty</b>Shop 60+ brands and get them delivered anywhere in the Philippines.<button id="cpBrowseNW">Browse brands</button></div>`; return true; }
-    const n = sCount(b), lines = Object.values(b.stores).flatMap(s => Object.values(s.lines)), ns = Object.keys(b.stores).length, a = st.addr || {};
+    const n = sCount(b), lines = Object.values(b.stores).flatMap(s => Object.values(s.lines)), ns = Object.keys(b.stores).length, a = nwA() || {};
     const logos = lines.slice(0, 2).map(l => `<img src="assets/${l.img}.webp" alt="">`).join('') + (lines.length > 2 ? `<span>+${lines.length - 2}</span>` : '');
     L.innerHTML = `<div class="cp-row is-open" data-key="${NKEY}" data-kind="nw"><button class="cp-del">Remove</button>
       <div class="cp-card"><div class="cp-top"><b>Shop Nationwide</b><span class="cp-chev">${CHEV}</span></div>
-      <div class="cp-mid"><div class="t"><small>Ship to: ${a.s || a.t || 'your address'}</small><p>Nationwide • ${n} Item${n > 1 ? 's' : ''} • ${ns} brand${ns > 1 ? 's' : ''}</p></div><div class="cp-logos sc">${logos}</div></div></div></div>`;
+      <div class="cp-mid"><div class="t"><small>Deliver to: ${a.label ? a.label + ': ' : ''}${a.s || a.t || 'Set your shipping address'}</small><p>Nationwide • ${n} Item${n > 1 ? 's' : ''} • ${ns} brand${ns > 1 ? 's' : ''}</p></div><div class="cp-logos sc">${logos}</div></div></div></div>`;
     return true;
   };
 
