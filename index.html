@@ -1209,6 +1209,7 @@
   .co-loc2{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #e9edf7;border-radius:16px;background:#fff;cursor:pointer}
   .co-loc2 .ic{width:38px;height:38px;border-radius:100px;background:#e9edf7;display:grid;place-items:center;flex:none}
   .co-loc2 .ic img{width:26px;height:26px;object-fit:contain}
+  .co-loc2 .ic img.sm{width:100%;height:100%;border-radius:100px}
   .co-loc2 .ic img.pin,.co-mode + .co-loc2 .ic img.pin{width:16px;height:19px}
   #coMini .ic img.pin{width:16px;height:19px;object-fit:contain}
   .co-loc2 .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
@@ -1222,8 +1223,8 @@
   .co-loc2 .co-mrow{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:6px}
   .co-loc2 .co-mrow b{min-width:0}
   .co-loc2 .co-mkm{font:400 12px/1.4 var(--hn);color:#4a5560;white-space:nowrap}
-  .co-loc2 .co-mfoot .co-dir{flex:none;height:32px;padding:0 14px;border-radius:48px;background:linear-gradient(100deg,#6b4eff,#2f55ff);color:#fff;font:500 13px/32px var(--hn);text-transform:none;letter-spacing:0;box-shadow:0 4px 10px rgba(47,85,255,.22);transition:transform .15s}
-  .co-loc2 .co-mfoot .co-dir:active{transform:scale(.96)}
+  .co-loc2 .co-dir{align-self:center;flex:none;height:32px;padding:0 14px;border-radius:48px;background:linear-gradient(100deg,#6b4eff,#2f55ff);color:#fff;font:500 13px/32px var(--hn);text-transform:none;letter-spacing:0;box-shadow:0 4px 10px rgba(47,85,255,.22);transition:transform .15s}
+  .co-loc2 .co-dir:active{transform:scale(.96)}
   .co-loc2 .chev{width:32px;height:32px;display:grid;place-items:center;flex:none}
   .co-mode:has(+ .co-loc2){gap:0;padding:0;position:relative;z-index:1}
   .co-mode:has(+ .co-loc2) button{height:41px;margin-bottom:-1px;border:1px solid transparent;border-bottom:0;border-radius:16px 16px 0 0;background:transparent;color:#1e1e1e;font:400 14px/40px var(--hn)}
@@ -1291,6 +1292,9 @@
   .co-note.open{background:#eef5dc;color:#4a6510}
   .co-note b{font-weight:500}
   .co-rh{display:flex;align-items:center;gap:10px;height:32px}
+  .co-all{padding-block:12px}
+  .co-all .co-rh{width:100%;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+  .co-all .co-rh small{font:400 13px/1 var(--dm);color:var(--ink-3,#6b7280)}
   .co-cb{width:24px;height:24px;border-radius:4px;border:1.5px solid #c9ced8;background:#fff;display:grid;place-items:center;flex:none;transition:background .15s,border-color .15s}
   .co-cb svg{opacity:0;transition:opacity .15s}
   .co-cb.on{background:var(--blue);border-color:var(--blue)}
@@ -2090,6 +2094,13 @@
   .ot-sh h3{font:500 18px/1.3 var(--hn);color:#1a1a1a}
   .ot-sh > em{font:500 14px/1.4 var(--hn);font-style:normal;color:#074af8;white-space:nowrap}
   .ot-rn{display:flex;align-items:center;gap:12px;margin:20px 0 8px;font:500 14px/1.4 var(--hn);color:#1a1a1a}
+  .ot-mark{display:inline-flex;align-items:center;height:32px;margin-top:8px;padding:0 14px;border-radius:48px;background:linear-gradient(100deg,#6b4eff,#2f55ff);color:#fff;font:500 13px/32px var(--hn);box-shadow:0 4px 10px rgba(47,85,255,.22);transition:transform .15s}
+  .ot-mark:active{transform:scale(.96)}
+  .ot-maddr{margin:10px 0 0;font:400 12px/1.45 var(--hn);color:#4a5560}
+  .ot-ad .ot-dir{flex:none;margin-top:0;align-self:center}
+  .ot-rn .ot-rdy.rd{background:#e7e7ff;color:#6b4eff}
+  .ot-grp.picked .ot-li{opacity:.55}
+  .ot-rn .ot-rdy{margin-left:auto;height:24px;line-height:24px;padding:0 10px;font-size:12px}
   .ot-rn img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 3px #e7e7e7}
   .ot-li{display:flex;align-items:center;gap:16px;padding:4px 0;font:400 14px/1.4 var(--hn);color:#1e1e1e}
   .ot-li img{width:32px;height:32px;border-radius:6px;object-fit:cover;flex:none}
@@ -2369,11 +2380,6 @@
     <button data-time="21:41">9:41 PM · 10PM malls not accepting orders</button>
     <button data-time="22:30">10:30 PM · 10PM malls closed</button>
     <button data-time="0:00">12:00 MN · all malls closed</button>
-  </section>
-  <section class="pc-box">
-    <h4 class="pc-h">Order confirmation</h4>
-    <button data-ocf="off">Without confirmation · swipe to place order in checkout</button>
-    <button data-ocf="on" class="on">With confirmation · Confirm your order, then place it in a summary sheet</button>
   </section>
   <section class="pc-box">
     <h4 class="pc-h">Cart validation</h4>
@@ -5205,8 +5211,8 @@
     const capNote = overCap ? `<div class="co-note cap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><span><b>Store Pick-up only</b>Orders over ${peso(DELIVERY_CAP)} can't be delivered. ${pick ? 'Your order will be ready for pick-up.' : 'Switch to Store Pick-up or remove some items.'}</span>${pick ? '' : '<button class="co-switch" id="coToPick">Switch</button>'}</div>` : '';
     co.overCap = overCap;
     const top = `<div class="co-sec"><h3>Order fulfillment</h3><div class="co-mode" id="coMode"><button data-m="delivery" class="${pick ? '' : 'on'}${overCap || overKg || service.food === 'pickup' ? ' dis' : ''}">Delivery</button><button data-m="pickup" class="${pick ? 'on' : ''}">Store Pick-up</button></div>
-      <div class="co-loc2" id="coAddr"><span class="ic"><img src="${CO_PIN}" class="pin" alt=""></span>
-        <span class="t"><small>${pick ? 'Pick-up at:' : (addr.label || 'Delivery to:')}</small>${pick ? `<span class="co-mrow"><b>${mName}</b>${mall ? `<span class="co-mkm">· ${fmtKm(mall.d)} away</span>` : ''}</span>` : `<b>${addr.s || addr.t || 'Set your delivery address'}</b>`}</span>${pick ? `<span class="co-mfoot"><span class="co-maddr">${mallAddr(mName)}</span><button class="co-more co-dir" id="coDir">Open maps</button></span>` : ''}
+      <div class="co-loc2" id="coAddr"><span class="ic">${pick ? '<img src="assets/sm-logo.webp" class="sm" alt="SM">' : `<img src="${CO_PIN}" class="pin" alt="">`}</span>
+        <span class="t"><small>${pick ? 'Pick-up at:' : (addr.label || 'Delivery to:')}</small>${pick ? `<span class="co-mrow"><b>${mName}</b>${mall ? `<span class="co-mkm">· ${fmtKm(mall.d)} away</span>` : ''}</span>` : `<b>${addr.s || addr.t || 'Set your delivery address'}</b>`}</span>${pick ? `<button class="co-more co-dir" id="coDir">Open maps</button>${mallAddr(mName) ? `<span class="co-mfoot"><span class="co-maddr">${mallAddr(mName)}</span></span>` : ''}` : ''}
         ${pick ? '' : '<span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#577cdb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>'}</div>
       ${pick ? `<p class="co-punote">${CO_INFO}<span>Pick up your order at each restaurant's counter in ${mName}. Show your order number to the crew.</span></p>` : ''}
       ${purchWtNote(pick)}
@@ -5242,7 +5248,10 @@
         && (!m2 || carries(it, m2)) && !(it.pickupOnly && b.mode !== 'pickup')).slice(0, 3);
       if (others.length) deal = `<div class="co-sec co-dealsec"><div class="rp-deal co-deal on" data-codeal><span class="lg">${others.map(x => `<img src="${x.img}" alt="${x.name}">`).join('')}</span><p>${pick ? `Pick up from 3 restaurants at ${mName} in one trip!` : `3 restaurants, 1 delivery fee at ${mName}!`}</p></div></div>`;
     }
-    $('#coScroll').innerHTML = rests + deal + purchWtSec(pick) + cut + coExtras(pick, 'note') + top + pay + coExtras(pick, 'inv') + tot;
+    const avail = Object.entries(b.rests).filter(([, r]) => !r.down && !r.puHold), nAll = Object.keys(b.rests).length;
+    const allOn = avail.length && avail.every(([n]) => co.sel.has(n)), anyOn = avail.some(([n]) => co.sel.has(n)), anyPart = avail.some(([n, r]) => co.sel.has(n) && cbState(true, Object.values(r.lines)) === ' part');
+    const selAll = nAll <= MAX_RESTO && avail.length ? `<div class="co-sec co-all"><button class="co-rh" id="coAll"><span class="co-cb${allOn && !anyPart ? ' on' : anyOn ? ' part' : ''}">${CHECK}</span><b>Select all</b><small>${avail.length} restaurant${avail.length > 1 ? 's' : ''}</small></button></div>` : '';
+    $('#coScroll').innerHTML = selAll + rests + deal + purchWtSec(pick) + cut + coExtras(pick, 'note') + top + pay + coExtras(pick, 'inv') + tot;
     $('#coMini').innerHTML = `<span class="ic"><img src="${CO_PIN}" class="pin" alt=""></span><span class="t"><small>${pick ? 'Pick-up at:' : 'Delivery to:'}</small><b>${pick ? mName : (addr.label ? addr.label + ': ' : '') + (addr.t || 'Set your delivery address')}</b></span>
       <span class="seg"><button data-m="delivery" class="${pick ? '' : 'on'}${overCap || service.food === 'pickup' ? ' dis' : ''}">Delivery</button><button data-m="pickup" class="${pick ? 'on' : ''}">Pick-up</button></span>`;
     coMiniSync(); coMarkSeen(); requestAnimationFrame(coFootSync);
@@ -5303,7 +5312,7 @@
   };
   const swSync = () => { document.querySelectorAll('#coOv .co-place').forEach(b => {
     const sw = b.previousElementSibling && b.previousElementSibling.classList.contains('co-swipe') ? b.previousElementSibling : null;
-    if (OCF.on && b.id === 'coPlace') { if (sw) sw.remove(); b.classList.remove('sw-hidden'); const np = !b.disabled && !co.pay, lbl = np ? 'Select a payment method' : 'Confirm your order'; b.classList.toggle('co-off', np); if (!b.disabled && b.textContent !== lbl) b.textContent = lbl; return; }
+    if (b.id === 'coPlace') { if (sw) sw.remove(); b.classList.remove('sw-hidden'); const np = !b.disabled && !co.pay, lbl = np ? 'Select a payment method' : 'Confirm your order'; b.classList.toggle('co-off', np); if (!b.disabled && b.textContent !== lbl) b.textContent = lbl; return; }
     if (b.disabled) { if (sw) sw.remove(); b.classList.remove('sw-hidden'); return; }
     if (!sw) swMount(b);
     const s2 = b.previousElementSibling, off = !co.pay;
@@ -5508,6 +5517,12 @@
     if (t.closest('#coToPick')) { const pb = $('#coMode [data-m="pickup"]'); if (pb) pb.click(); return; }
     if (t.closest('#coDir')) return toast(`Opening directions to ${coBucket().mall ? coBucket().mall.name : 'the mall'}`);
     if (t.closest('#coAddr')) return co.kind === 'nw' ? openNWA('nw') : coBucket().mode === 'pickup' ? null : coAddrOpen();
+    if (t.closest('#coAll')) {
+      const bk = coBucket(), av = Object.entries(bk.rests).filter(([, r]) => !r.down && !r.puHold);
+      const full = av.every(([n, r]) => co.sel.has(n) && !Object.values(r.lines).some(l => l.off && !l.oos));
+      av.forEach(([n, r]) => { Object.values(r.lines).forEach(l => delete l.off); full ? co.sel.delete(n) : co.sel.add(n); });
+      return renderCheckout();
+    }
     const cb = t.closest('[data-sel]');
     if (cb) {
       const rn = cb.dataset.sel;
@@ -5746,7 +5761,7 @@
     const rn = body.querySelectorAll('.ot-rn span'), ln = body.querySelectorAll('.ot-li .n'); let k = 0;
     rests.forEach((r, i) => { rn[i].textContent = r.name; r.lines.forEach(l => { const el = ln[k++]; el.textContent = l.n; if (l.note) { const sm = document.createElement('small'); sm.textContent = `“${l.note}”`; el.append(sm); } }); });
   };
-  const OCF = { on: true, pass: false };
+  const OCF = { pass: false };
   const ocfOpen = () => { ocfRender(); $('#ocfSheet').scrollTop = 0; $('#ocfSheet').classList.remove('scrolled'); $('#ocfOv').classList.add('on'); };
   const ocfClose = () => $('#ocfOv').classList.remove('on');
   $('#ocfBack').addEventListener('click', ocfClose);
@@ -5754,7 +5769,7 @@
   $('#ocfOv').addEventListener('click', e => { if (e.target.id === 'ocfOv') ocfClose(); });
   new MutationObserver(() => { if ($('#ocfOv').classList.contains('on')) ocfRender(); }).observe($('#coScroll'), { childList: true });
   document.addEventListener('click', e => {
-    if (!OCF.on || OCF.pass) return;
+    if (OCF.pass) return;
     const pl = e.target.closest('#coPlace'); if (!pl || pl.disabled) return;
     if (co.inv && co.inv.on && Object.values(invBad()).some(Boolean)) return;
     e.stopPropagation(); e.preventDefault();
@@ -5772,11 +5787,6 @@
     $('#phone').classList.toggle('thm', on);
     toast(on ? 'Thematic backgrounds on · Food purple, Same-day teal, Nationwide standard blue' : 'Thematic backgrounds off');
   });
-  $$('.proto-ctrl [data-ocf]').forEach(btn => btn.addEventListener('click', () => {
-    OCF.on = btn.dataset.ocf === 'on'; $$('.proto-ctrl [data-ocf]').forEach(x => x.classList.toggle('on', x === btn));
-    if ($('#coOv').classList.contains('on')) renderCheckout();
-    toast(OCF.on ? 'Order confirmation on · checkout shows Confirm your order' : 'Order confirmation off · swipe to place order in checkout');
-  }));
   $$('.proto-ctrl [data-scap]').forEach(btn => btn.addEventListener('click', () => {
     STORE_CAP = +btn.dataset.scap; $$('.proto-ctrl [data-scap]').forEach(x => x.classList.toggle('on', x === btn));
     if (!STORE_CAP) return toast('Food cart: no store limit');
@@ -6090,8 +6100,8 @@
     $('#coTitle').textContent = `Checkout • ${mName}`;
     const addr = st.addr || {};
     const top = `<div class="co-sec"><h3>Order fulfillment</h3><div class="co-mode" id="coMode"><button data-m="delivery" class="${pick ? '' : 'on'}${noDel ? ' dis' : ''}">Delivery</button><button data-m="pickup" class="${pick ? 'on' : ''}">Store Pick-up</button></div>
-      <div class="co-loc2" id="coAddr"><span class="ic"><img src="${CO_PIN}" class="pin" alt=""></span>
-        <span class="t"><small>${pick ? 'Pick-up at:' : (addr.label || 'Delivery to:')}</small>${pick ? `<span class="co-mrow"><b>${mName}</b>${mall ? `<span class="co-mkm">· ${fmtKm(mall.d)} away</span>` : ''}</span>` : `<b>${addr.s || addr.t || 'Set your delivery address'}</b>`}</span>${pick ? `<span class="co-mfoot"><span class="co-maddr">${mallAddr(mName)}</span><button class="co-more co-dir" id="coDir">Open maps</button></span>` : ''}
+      <div class="co-loc2" id="coAddr"><span class="ic">${pick ? '<img src="assets/sm-logo.webp" class="sm" alt="SM">' : `<img src="${CO_PIN}" class="pin" alt="">`}</span>
+        <span class="t"><small>${pick ? 'Pick-up at:' : (addr.label || 'Delivery to:')}</small>${pick ? `<span class="co-mrow"><b>${mName}</b>${mall ? `<span class="co-mkm">· ${fmtKm(mall.d)} away</span>` : ''}</span>` : `<b>${addr.s || addr.t || 'Set your delivery address'}</b>`}</span>${pick ? `<button class="co-more co-dir" id="coDir">Open maps</button>${mallAddr(mName) ? `<span class="co-mfoot"><span class="co-maddr">${mallAddr(mName)}</span></span>` : ''}` : ''}
         ${pick ? '' : '<span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#577cdb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>'}</div>
       ${pick ? `<p class="co-punote">${CO_INFO}<span>Pick up your items at the SM Customer Service counter in ${mName}. Show your order number to claim them.</span></p>` : ''}
       ${purchWtNote(pick)}
@@ -8374,7 +8384,7 @@
   const OT_SAMPLE = { no: '#SMO-1234567', rest: 'Burger King', mall: 'SM Mall of Asia', addr: 'House 26, Commitment Bonifacio Global City, Taguig City', rider: 'Miguel R.', bike: 'Honda Mio', plate: 'NMX1234', eta: '10:49–11:25 AM', pay: 'GCash' };
   const OT_STEPS = {
     delivery: [['paid', 'Paid', 0], ['preparing', 'Preparing', 1], ['collecting', 'Rider Collecting', 2], ['delivering', 'Delivering', 3], ['delivered', 'Delivered', 4]],
-    pickup: [['preparing', 'Preparing', 1], ['ready', 'For Pickup', 2], ['pickedup', 'Picked up', 4]]
+    pickup: [['paid', 'Confirming', 0], ['preparing', 'We got your order', 1], ['ready', 'Ready for pickup', 2], ['pickedup', 'Picked up', 4]]
   };
   const OT_IMG = ['st-paid', 'st-prep', 'st-collect', 'st-deliver', 'st-done'].map(n => `assets/track/${n}.webp`);
   const OT_AT = { placed: '10:34 AM', arrived: '11:12 AM', delivered: '11:15 AM', pickup: '10:45–11:00 AM' };
@@ -8392,29 +8402,11 @@
   const OT = { orders: [], o: null, n: 0, from: 'order', placing: false, plO: null, placeAt: 0, placeLeft: 0, placeT: 0, arrT: 0, tick: 0, raf: 0, callT: 0, chatT: 0, lastOn: -1 };
   const otSteps = o => OT_STEPS[o.kind] || OT_STEPS.delivery;
   const otLast = o => otSteps(o).length - 1;
-  const otActive = o => !o.cancelled && (o.kind === 'pickup' ? !otPuDone(o) : o.view < otLast(o) && !(o.view === 3 && o.arrived));
+  const otActive = o => !o.cancelled && o.view < otLast(o) && !(o.kind !== 'pickup' && o.view === 3 && o.arrived);
   const otOn = () => $('#otOv').classList.contains('on');
   const otRestName = o => o.rests.length > 1 ? `${o.rests[0].name} + ${o.rests.length - 1} more` : o.rests[0].name;
-  const TN_ST = { preparing: ['Preparing', 'pr'], ready: ['For Pickup', 'rd'], pickedup: ['Picked up', 'ok'] };
-  const TN_OK = '<svg class="tn-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"/></svg>';
-  const otPuSt = r => r.st || 'preparing';
-  const otPuCnt = o => { const c = { preparing: 0, ready: 0, pickedup: 0 }; o.rests.forEach(r => c[otPuSt(r)]++); return c; };
-  const otPuDone = o => !!o.accepted && !o.placing && o.rests.every(r => otPuSt(r) === 'pickedup');
-  const otPuAll = o => { const c = otPuCnt(o), N = o.rests.length;
-    if (c.pickedup === N) return ['Picked up', 'ok'];
-    if (!c.preparing) return ['Ready for pickup', 'rd'];
-    if (c.pickedup) return ['Partially picked up', 'pp'];
-    if (c.ready) return ['Partially ready', 'prd'];
-    return ['Preparing', 'pr']; };
-  const otPuSum = o => { const c = otPuCnt(o); return [c.pickedup && `${c.pickedup} picked up`, c.ready && `${c.ready} ready`, c.preparing && `${c.preparing} preparing`].filter(Boolean).join(' · '); };
-  const otPuView = o => { const c = otPuCnt(o); o.view = c.pickedup === o.rests.length ? 2 : !c.preparing ? 1 : 0; };
+  const otPuReady = o => { clearTimeout(o.puT); o.puT = setTimeout(() => { if (o.kind === 'pickup' && o.view === 1 && !o.cancelled) { o.view = 2; otChanged(o); toast(`${o.no} is ready for pickup`); } }, 15000); };
   const otNowT = () => new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-  const otPuSet = (o, i, st) => { const r = o && o.rests[i]; if (!r || o.cancelled || otPuSt(r) === st) return;
-    clearTimeout(r.t); r.st = st; if (st === 'pickedup') { r.at = otNowT(); if (otPuDone(o)) o.time = r.at; } otPuView(o);
-    if (OT.o === o && otOn()) { otRender(0); const card = $(`#otBody .ot-tn[data-tn="${i}"]`); if (card) { card.classList.remove('just'); void card.offsetWidth; card.classList.add('just'); } } else otSync();
-    if (st === 'pickedup') toast(otPuDone(o) ? `All ${o.rests.length > 1 ? o.rests.length + ' stores' : 'items'} picked up · ${o.no} is complete` : `${r.name} picked up · ${otPuSum(o)}`);
-    else if (st === 'ready') toast(`${r.name} is ready for pickup`); };
-  const otPuStart = (o, auto) => { o.rests.forEach((r, i) => { if (!r.st) r.st = 'preparing'; if (auto && r.st === 'preparing') { clearTimeout(r.t); r.t = setTimeout(() => otPuSet(o, i, 'ready'), 10000 + i * 8000); } }); otPuView(o); };
   const otFirst = () => OT_SAMPLE.rider.split(' ')[0];
   const otRider = () => `Rider ${OT_SAMPLE.rider} (${OT_SAMPLE.plate})`;
   const otMoney = n => '₱' + n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -8424,9 +8416,8 @@
     if (o.cancelled) return ['Cancelled', 'x'];
     if (o.view >= otLast(o)) return [o.kind === 'pickup' ? 'Picked up' : 'Delivered', 'ok'];
     if (o.placing || (o.view === 0 && !o.accepted)) return ['Confirming', 'cf'];
-    if (o.kind === 'pickup') { const a = otPuAll(o); return a[0] === 'Ready for pickup' ? ['For Pickup', a[1]] : a; }
     if (o.view === 0) return ['Confirmed', 'cn'];
-    if (o.kind === 'pickup') { const a = otPuAll(o); return a[0] === 'Ready for pickup' ? ['For Pickup', a[1]] : a; }
+    if (o.kind === 'pickup') return o.view === 1 ? ['Preparing', 'pr'] : ['For Pickup', 'rd'];
     return [['Preparing', 'pr'], ['Rider collecting', 'rc'], o.arrived ? ['Arrived', 'ok'] : ['Delivering', 'dv']][o.view - 1];
   };
 
@@ -8524,21 +8515,21 @@
     if (!OT.tick) OT.tick = setInterval(otTick, 3000);
   };
 
-  const otKey = o => o.cancelled ? 'cancelled' : o.kind === 'pickup' && !o.placing ? (otPuDone(o) ? 'pickedup' : 'pu') : o.kind !== 'pickup' && o.view === 3 && o.arrived ? 'arrived' : otSteps(o)[o.view][0];
+  const otKey = o => o.cancelled ? 'cancelled' : o.kind !== 'pickup' && o.view === 3 && o.arrived ? 'arrived' : otSteps(o)[o.view][0];
   const otRiderCard = (txt, slide, noCall) => `<div class="ot-card rd${slide ? ' ot-slide' : ''}"><img src="${OT_RIDER_IMG}" alt=""><span>${txt}</span>${noCall ? '' : `<button class="ot-call" data-ot="call" aria-label="Call ${OT_SAMPLE.rider}">${OT_PHONE}</button>`}</div>`;
   const otHead = (o, k) => {
     const row = (t, r) => `<div class="ot-row"><p class="ot-ttl">${t}</p>${r}</div>`, eta = `<span class="ot-eta">${(o.kind === 'pickup' ? OT_AT.pickup : OT_SAMPLE.eta).replace('–', '-')}</span>`;
     if (k === 'delivered' || k === 'pickedup') return `<div class="ot-row"><span><p class="ot-ttl">${k === 'pickedup' ? 'Picked up' : 'Delivered'}${OT_OK}</p><span class="ot-date">${o.time || OT_AT.delivered} • ${actFmt(o.date)}</span></span>${k === 'pickedup' ? '' : `<button class="ot-pill" data-ot="rate">${o.rate ? `Rated ${o.rate}★` : 'Rate us'}</button>`}</div>`;
     if (k === 'cancelled') return `<p class="ot-ttl">Cancelled</p><span class="ot-date">${o.cxAt || OT_AT.placed} • ${actFmt(o.date)}</span>`;
     if (k === 'arrived') return `<div class="ot-ban"><img src="assets/track/arrived.webp" alt=""><span><span class="ot-row"><b>Your food arrived!</b><em>${OT_AT.arrived}</em></span><small>Please meet your rider.</small></span></div>`;
-    if (k === 'pu') { const N = o.rests.length, c0 = otPuCnt(o); return `<div class="ot-row"><p class="ot-ttl">${c0.preparing === N ? 'We got your order!' : otPuAll(o)[0]}</p><span class="ot-eta">${N} store${N > 1 ? 's' : ''}</span></div><span class="ot-date">${otPuSum(o)}</span>`; }
+    if (o.kind === 'pickup') return row({ paid: o.accepted ? 'Order confirmed' : 'Confirming your order', preparing: 'We got your order!', ready: 'Ready for pickup' }[k], eta);
     return row({ paid: 'We got your order!', preparing: 'Preparing', collecting: 'Collecting your order', delivering: 'Your order is on its way', ready: 'Ready for pickup' }[k], eta);
   };
   const otCard = (o, k) => {
     const many = o.rests.length > 1, e = otEtaNow(o);
-    if (k === 'pu') { const many = o.rests.length > 1, c0 = otPuCnt(o);
-      if (c0.preparing === o.rests.length) return `<div class="ot-card">${many ? 'The stores are now preparing your orders.' : 'The store is now preparing your order.'} We’ll let you know when ${many ? 'each one is' : 'it’s'} ready for pickup.</div>`;
-      return `<div class="ot-card">${many ? 'Each store prepares its own order. When a store’s order is ready, collect it at that store’s counter' : 'Your order is ready. Collect it at the store counter'} in ${esc(o.mall)} and show order <b>${o.no}</b>. ${many ? 'Each store confirms its pickup' : 'The store confirms your pickup'} on its end.</div>`; }
+    if (o.kind === 'pickup' && k === 'paid') return `<div class="ot-card">${o.accepted ? `${esc(otRestName(o))} confirmed your order.` : `We’re waiting for ${many ? 'the stores' : 'the store'} to confirm your order. You can still cancel while it’s confirming.`}</div>`;
+    if (o.kind === 'pickup' && k === 'preparing') return `<div class="ot-card">${many ? 'The stores are now preparing your order.' : 'The store is now preparing your order.'} We’ll let you know when it’s ready for pickup.</div>`;
+    if (o.kind === 'pickup' && k === 'ready') return `<div class="ot-card ot-slide">Your order is ready! Show order <b>${o.no}</b> at ${many ? 'each store’s counter' : `the ${esc(otRestName(o))} counter`} in ${esc(o.mall)}.</div>`;
     if (k === 'paid') return `<div class="ot-card">${o.accepted ? `${esc(otRestName(o))} confirmed.` : 'We’re waiting for the store to confirm.'}</div>`;
     if (k === 'preparing') return `<div class="ot-card">${many ? 'The restaurants are preparing your order. You might receive a call from the restaurants if they have any concerns with your orders.' : 'The restaurant is preparing your order. You might receive a call from the restaurant if they have any concerns with your order.'}</div>`;
     if (k === 'ready') return `<div class="ot-card ot-slide">Your order is ready! Show order <b>${o.no}</b> at the ${esc(otRestName(o))} counter in ${esc(o.mall)}.</div>`;
@@ -8550,25 +8541,18 @@
   };
   const otBody = (o, k) => {
     const end = k === 'delivered' || k === 'pickedup' || k === 'cancelled', pick = o.kind === 'pickup';
-    const ad = `<div class="ot-sec"><div class="ot-ad"><i>${OT_FROM}</i><span class="t"><small>Ordered from:</small><b>${esc(o.mall)}</b></span></div>
-      <div class="ot-ad"><i>${OT_TO}</i><span class="t"><small>${pick ? (k === 'pickedup' ? 'Picked up at:' : 'Pick up at:') : k === 'delivered' ? 'Delivered to:' : 'Deliver to:'}</small><b>${esc(pick ? (o.rests.length > 1 ? `${o.rests.length} stores at ${o.mall}` : `${otRestName(o)}, ${o.mall}`) : otAddr(o))}</b></span></div></div>`;
-    const items = o.rests.map(r => (end ? `<div class="ot-rn"><img src="${r.img}" alt="">${esc(r.name)}</div>` : `<div class="ot-rn">${esc(r.name)}</div>`)
-      + r.lines.map(l => `<div class="ot-li">${end ? '' : `<img src="${l.img}" alt="">`}<span class="n">${esc(l.n)}${l.note ? `<small>“${esc(l.note)}”</small>` : ''}</span><span class="q">x${l.q}</span><em>${peso(l.p * l.q)}</em></div>`).join('')).join('');
-    const sum = `<div class="ot-sec"><div class="ot-sh"><h3>Order Summary</h3>${k === 'delivered' || k === 'pickedup' ? '<button class="ot-pill" data-ot="reorder">Reorder</button>' : k === 'cancelled' ? '' : `<em>${esc(o.mall)}</em>`}</div>${items}</div>`;
+    const puWhere = `${o.rests.length > 1 ? `${o.rests.length} stores at ${o.mall}` : `${otRestName(o)}, ${o.mall}`}${(() => { const m = MALLS.find(x => x.name === o.mall); return m && loc.at ? ' · ' + fmtKm(km(loc.at, m)) + ' away' : ''; })()}`;
+    const ad = pick ? `<div class="ot-sec"><div class="ot-ad"><i>${OT_FROM}</i><span class="t"><small>${k === 'pickedup' ? 'Picked up at:' : 'Pick up at:'}</small><b>${esc(puWhere)}</b></span>${k === 'pickedup' || k === 'cancelled' ? '' : '<button class="ot-mark ot-dir" data-ot="maps">Open maps</button>'}</div>${mallAddr(o.mall) ? `<p class="ot-maddr">${esc(mallAddr(o.mall))}</p>` : ''}</div>`
+      : `<div class="ot-sec"><div class="ot-ad"><i>${OT_FROM}</i><span class="t"><small>Ordered from:</small><b>${esc(o.mall)}</b></span></div>
+      <div class="ot-ad"><i>${OT_TO}</i><span class="t"><small>${k === 'delivered' ? 'Delivered to:' : 'Deliver to:'}</small><b>${esc(otAddr(o))}</b></span></div></div>`;
+    const rdy = pick && k === 'ready' && !OT.ro;
+    const items = o.rests.map((r, i) => `<div class="ot-rn"><span>${esc(r.name)}</span>${rdy ? (r.picked ? `<i class="ao-b ok tn-b ot-rdy">Picked up</i>` : '<i class="ao-b rd tn-b ot-rdy">Ready for pickup</i>') : ''}</div>`
+      + `<div class="ot-grp${rdy && r.picked ? ' picked' : ''}">` + r.lines.map(l => `<div class="ot-li"><img src="${l.img}" alt=""><span class="n">${esc(l.n)}${l.note ? `<small>“${esc(l.note)}”</small>` : ''}</span><span class="q">x${l.q}</span><em>${peso(l.p * l.q)}</em></div>`).join('') + '</div>'
+      + (rdy && !r.picked ? `<button class="ot-mark" data-pk="${i}">Mark as picked-up</button>` : '')).join('');
+    const sum = `<div class="ot-sec"><div class="ot-sh"><h3>Order Summary</h3>${k === 'delivered' || k === 'pickedup' || k === 'cancelled' ? '<button class="ot-pill" data-ot="reorder">Reorder</button>' : `<em>${esc(o.mall)}</em>`}</div>${items}</div>`;
     const payRow = `<div><span>Payment Method</span><span>${o.pay}</span></div>`, payFirst = ['collecting', 'delivering', 'arrived', 'ready'].includes(k);
     const tl = `<div class="ot-sec ot-tl">${payFirst ? payRow : ''}<div><span>Subtotal</span><span>${peso(o.sub)}</span></div>${pick ? '' : `<div><span>Shipping fee</span><span>${peso(o.fee)}</span></div>`}${o.disc ? `<div><span>Voucher (${esc(o.vch)})</span><span class="g">-${peso(o.disc)}</span></div>` : ''}${payFirst ? '' : payRow}</div>`;
     const tot = `<div class="ot-sec ot-total"><span>${k === 'cancelled' ? 'Total refund' : 'Total'}</span><b>${otMoney(o.grand)}</b></div>`;
-    if (pick) {
-      const live = !!o.accepted && !o.cancelled && !o.placing, N = o.rests.length, [ol, oc] = otBadge(o);
-      const info = `<div class="ot-sec ot-pinfo"><div class="ot-sh"><h3>Order ${esc(o.no)}</h3><i class="ao-b ${oc}">${ol}</i></div><div class="ot-pi"><span>Stores</span><b>${N}</b></div><div class="ot-pi"><span>Payment method</span><b>${esc(o.pay)}</b></div><div class="ot-pi"><span>Total</span><b>${otMoney(o.grand)}</b></div></div>`;
-      const tn = o.rests.map((r, i) => { const st = otPuSt(r), [bl, bc] = live ? TN_ST[st] : [ol, oc], sub2 = r.lines.reduce((a, l) => a + l.p * l.q, 0);
-        const act = !live ? '' : st === 'pickedup' ? `<p class="tn-done">${TN_OK}Picked up${r.at ? ' at ' + r.at : ''}</p>`
-          : st === 'ready' && !OT.ro ? `<p class="tn-note">Show order <b>${esc(o.no)}</b> at the ${esc(r.name)} counter. The store confirms your pickup.</p>` : '';
-        return `<div class="ot-sec ot-tn st-${live ? st : 'na'}" data-tn="${i}"><div class="tn-h"><img src="${r.img}" alt=""><span><b>${esc(r.name)}</b><small>${esc(o.mall)}${N > 1 ? ` · Store ${i + 1} of ${N}` : ''}</small></span>${live && (st === 'ready' || st === 'pickedup') ? `<i class="ao-b ${bc} tn-b">${bl}</i>` : ''}</div>`
-          + r.lines.map(l => `<div class="ot-li"><img src="${l.img}" alt=""><span class="n">${esc(l.n)}${l.note ? `<small>“${esc(l.note)}”</small>` : ''}</span><span class="q">x${l.q}</span><em>${peso(l.p * l.q)}</em></div>`).join('')
-          + `<div class="tn-sub"><span>Subtotal</span><b>${peso(sub2)}</b></div>${act}</div>`; }).join('');
-      return ad + tn + tl + tot;
-    }
     return ad + sum + tl + tot;
   };
   const otFootHTML = (o, k) => {
@@ -8624,7 +8608,7 @@
   };
   const otPlaced = () => {
     const o = OT.plO; OT.placing = false; OT.plO = null; clearTimeout(OT.placeT); $('#otOv').classList.remove('placing', 'run', 'hold'); sbSync();
-    if (!o) return; o.placing = false; if (o.kind === 'pickup') { o.accepted = true; otPuStart(o, true); otChanged(o, 0); return; }
+    if (!o) return; o.placing = false;
     otChanged(o, 0); otArm(o, OT_ACCEPT_MS);
   };
   const otPlace = snap => {
@@ -8633,7 +8617,7 @@
       rk: 0, rd: 0, rate: 0, chat: null, cxAt: '', acceptT: 0, advT: 0, acceptAt: 0, acceptLeft: 0 };
     OT.orders.unshift(o); OT.from = otBase();
     const pick = o.kind === 'pickup';
-    $('#otPlAd').innerHTML = `<div class="ot-ad"><i>${OT_FROM}</i><span class="t"><small>Ordered from:</small><b>${esc(o.mall)}</b></span></div><div class="ot-ad"><i>${OT_TO}</i><span class="t"><small>${pick ? 'Pick up at:' : 'Delivered to:'}</small><b>${esc(pick ? `${otRestName(o)}, ${o.mall}` : otAddr(o))}</b></span></div>`;
+    $('#otPlAd').innerHTML = pick ? `<div class="ot-ad"><i>${OT_FROM}</i><span class="t"><small>Pick up at:</small><b>${esc(`${otRestName(o)}, ${o.mall}`)}</b></span></div>` : `<div class="ot-ad"><i>${OT_FROM}</i><span class="t"><small>Ordered from:</small><b>${esc(o.mall)}</b></span></div><div class="ot-ad"><i>${OT_TO}</i><span class="t"><small>Delivered to:</small><b>${esc(otAddr(o))}</b></span></div>`;
     otShow(o);
     const ov = $('#otOv'); OT.placing = true; OT.plO = o; $('#phone').scrollLeft = 0;
     ov.classList.remove('run', 'map', 'hold'); ov.classList.add('placing'); void ov.offsetWidth; ov.classList.add('run', 'on'); sbSync();
@@ -8644,31 +8628,17 @@
     if (!o || o.accepted || o.cancelled || o.placing) return;
     clearTimeout(o.acceptT); if (OT.o === o) $('#otCxOv').classList.remove('on');
     o.accepted = true; otChanged(o, 0); toast(`${otRestName(o)} accepted your order ${o.no}`);
-    clearTimeout(o.advT); o.advT = setTimeout(() => { if (o.view === 0 && !o.cancelled) { if (o.kind === 'pickup') otPuStart(o, true); else o.view = 1; otChanged(o); } }, 1800);
+    clearTimeout(o.advT); o.advT = setTimeout(() => { if (o.view === 0 && !o.cancelled) { o.view = 1; if (o.kind === 'pickup') otPuReady(o); otChanged(o); } }, 1800);
   };
   const otGo = i => {
     const o = OT.o; if (!o || o.placing || OT.ro) return;
     if (o.cancelled) return toast('This order was cancelled');
-    if (o.kind === 'pickup') {
-      o.accepted = true; clearTimeout(o.acceptT); clearTimeout(o.advT);
-      const all = o.rests.every(r => otPuSt(r) === 'pickedup'), t = otNowT(), was = o.view, sig = o.rests.map(otPuSt).join();
-      o.rests.forEach(r => { clearTimeout(r.t);
-        if (!i) r.st = 'preparing';
-        else if (i === 1) { if (all || otPuSt(r) !== 'pickedup') r.st = 'ready'; }
-        else if (otPuSt(r) !== 'pickedup') { r.st = 'pickedup'; r.at = t; } });
-      if (i === 2) o.time = t;
-      otPuView(o);
-      if (o.rests.map(otPuSt).join() === sig) return;
-      otRender(i > was ? 1 : -1); $('#otScroll').scrollTo({ top: 0, behavior: OT_RM ? 'auto' : 'smooth' });
-      if (!otActive(o)) toast(`${o.no} picked up · removed from Active orders`);
-      return;
-    }
     const arrivedShown = o.kind !== 'pickup' && o.view === 3 && o.arrived;
     if (i === o.view && !(i === 3 && arrivedShown)) return;
     if (i > 0 && !o.accepted) { o.accepted = true; clearTimeout(o.acceptT); }
     clearTimeout(o.advT);
     if (i === 3 && arrivedShown) { o.arrived = false; o.rk = 0; o.rd = 0; }
-    const dx = i > o.view || (i === 4 && arrivedShown) ? 1 : -1; o.view = i;
+    const dx = i > o.view || (i === 4 && arrivedShown) ? 1 : -1; o.view = i; if (i === otLast(o)) o.time = otNowT(); if (o.kind === 'pickup' && i < otLast(o)) o.rests.forEach(r => delete r.picked);
     otRender(dx); $('#otScroll').scrollTo({ top: 0, behavior: OT_RM ? 'auto' : 'smooth' });
     if (!otActive(o)) toast(o.cancelled ? '' : `${o.no} ${o.kind === 'pickup' ? 'picked up' : 'delivered'} · removed from Active orders`);
   };
@@ -8757,13 +8727,55 @@
 
   $('#otOv').addEventListener('click', e => {
     const step = e.target.closest('.ot-step'); if (step) return otGo(+step.dataset.i);
-    const tr = e.target.closest('[data-tn-ready]'); if (tr) return otPuSet(OT.o, +tr.dataset.tnReady, 'ready');
-    const tp = e.target.closest('[data-tn-pick]'); if (tp) return otPuSet(OT.o, +tp.dataset.tnPick, 'pickedup');
+    const pk = e.target.closest('[data-pk]'); if (pk) { const o = OT.o, r = o && o.rests[+pk.dataset.pk]; if (!r || o.cancelled) return; r.picked = true;
+      if (o.rests.every(x => x.picked)) { o.view = otLast(o); o.time = otNowT(); otRender(1); toast(`All ${o.rests.length > 1 ? o.rests.length + ' stores' : 'items'} picked up · ${o.no} is complete`); }
+      else { otRender(0); toast(`${r.name} marked as picked up · ${o.rests.filter(x => !x.picked).length} left`); } return; }
     const a = e.target.closest('[data-ot]'); if (!a) return; const k = a.dataset.ot;
     if (k === 'cancel') return otAskCancel();
+    if (k === 'maps') return toast(`Opening directions to ${OT.o ? OT.o.mall : 'the mall'}`);
     if (k === 'call' || k === 'rate') return otContact(k);
-    if (k === 'reorder') return toast('Reorder isn’t part of this prototype');
+    if (k === 'reorder') return otReorder(OT.o);
   });
+  const otMallOf = name => {
+    const n = String(name || '').toLowerCase(), base = loc.at || { lat: 14.5333, lng: 120.9805 };
+    const m = MALLS.find(x => x.name.toLowerCase() === n) || MALLS.find(x => x.name.toLowerCase().includes(n.replace(/^sm\s+/, ''))) || MALLS.find(x => n.includes(x.name.toLowerCase().replace(/^sm (city )?/, '')));
+    const pick = m || (loc.at ? nearby()[0] : null) || MALLS[0];
+    return { ...pick, d: km(base, pick) };
+  };
+  const otReorder = o => {
+    if (!o || !o.rests || !o.rests.length) return toast('Nothing to reorder');
+    const cat = o.cat || 'food', mode = o.kind === 'pickup' ? 'pickup' : 'delivery', got = new Set(); let n = 0, key = null;
+    if (cat === 'food') {
+      const m = otMallOf(o.mall); key = bucketKey(mode, m); const b = FCART[key] || (FCART[key] = { mode, mall: { name: m.name, d: m.d }, rests: {}, t: Date.now() });
+      b.mode = mode;
+      o.rests.forEach(r => {
+        const it = brandByName(r.name); if (!it) return;
+        const menu = (r.name === 'Burger King' ? BK_MENU : menuFor(it)).flatMap(([, xs]) => xs);
+        const rr = b.rests[r.name] || (b.rests[r.name] = { it, lines: {} });
+        r.lines.forEach(l => {
+          const x = menu.find(y => y.n === l.n) || menu.find(y => l.n.startsWith(y.n + ' ')) || menu.find(y => y.p === l.p) || menu[0];
+          const cur = rr.lines[x.n]; if (cur) { cur.q += l.q; delete cur.off; } else rr.lines[x.n] = { p: x.p, img: x.img, q: l.q, base: x.n }; n += l.q; got.add(r.name);
+        });
+        b.last = r.name;
+      });
+      syncFood();
+    } else if (cat === 'shop') {
+      const m = otMallOf(o.mall); key = sKey(mode, m);
+      o.rests.forEach(r => r.lines.forEach(l => { const [nm, v = ''] = l.n.split(' • '); const x = SD_PROD.find(y => y.n === nm); if (!x) return; sAddTo(key, mode, m, x, l.q, v); n += l.q; got.add(x.br); }));
+      syncShop();
+    } else {
+      o.rests.forEach(r => r.lines.forEach(l => { const [nm, v = ''] = l.n.split(' • '); const x = NW_PROD.find(y => y.n === nm); if (!x) return; nAddTo(x, l.q, v); n += l.q; got.add(x.br); }));
+      syncNW();
+    }
+    if (!n) return toast('These items aren’t available right now');
+    try { otClose(); } catch (e) {}
+    setTimeout(() => {
+      if (cat === 'food') { openCheckout(key, null, true); co.sel = new Set([...got].slice(0, MAX_RESTO)); }
+      else if (cat === 'shop') { openShopCheckout(key, true); co.sel = new Set(got); }
+      else { openNWCheckout(true); co.sel = new Set(got); }
+      renderCheckout(); toast(`${n} item${n === 1 ? '' : 's'} from ${o.no} added · ready to check out`);
+    }, 260);
+  };
   $('#otBack').addEventListener('click', otClose);
   $('#otShare').addEventListener('click', () => { const o = OT.o; if (!o) return; try { navigator.clipboard.writeText(`Track SM Food order ${o.no}`).catch(() => {}); } catch (err) {} toast(`Tracking link for ${o.no} copied`); });
 
@@ -8786,7 +8798,7 @@
   const actDone = cat => OT.orders.filter(o => !otActive(o) && (cat === 'all' || actCat(o) === cat)).sort((a, b) => b.date - a.date);
   const actChipsHTML = () => ACT_CATS.map(([k, l]) => `<button class="${k === ACT.cat ? 'on' : ''}" data-c="${k}" role="tab" aria-selected="${k === ACT.cat}">${l}</button>`).join('');
   const actCard = o => { const [l, c] = otBadge(o), pick = o.kind === 'pickup';
-    return `<button class="act-card" data-ono="${o.no}" title="${esc(otRestName(o))} · ${o.no}"><img src="assets/${pick ? 'ic-pickup-bag' : 'track/act-food'}.webp" alt=""><span class="t"><b>${pick ? 'Food Pickup' : 'Food Delivery'}</b><small>${pick && o.rests.length > 1 ? `${o.rests.length} stores · ` : ''}From ${esc(o.mall)}</small>${pick && o.accepted && !o.placing && !o.cancelled ? `<small class="act-sum">${otPuSum(o)}</small>` : ''}</span><i class="ao-b ${c}">${l}</i></button>`; };
+    return `<button class="act-card" data-ono="${o.no}" title="${esc(otRestName(o))} · ${o.no}"><img src="assets/${pick ? 'ic-pickup-bag' : 'track/act-food'}.webp" alt=""><span class="t"><b>${pick ? 'Food Pickup' : 'Food Delivery'}</b><small>${pick && o.rests.length > 1 ? `${o.rests.length} stores · ` : ''}From ${esc(o.mall)}</small></span><i class="ao-b ${c}">${l}</i></button>`; };
   const actRow = o => { const [l, c] = otBadge(o);
     const ic = ACT.cat === 'all' ? `<span class="act-ic"><img src="assets/${ACT_IC[actCat(o)] || ACT_IC.food}.webp" alt="${actCat(o)}"></span>` : '';
     return `<button class="act-tx" data-ono="${o.no}">${ic}<span class="t"><b>${esc(actTitle(o))}</b><small>${actFmt(o.date)} • ${esc(o.mall)} • ${peso(o.grand)}</small></span><i class="act-st ${c}">${l}</i></button>`; };
@@ -8872,21 +8884,22 @@
   try { otSeed(false, true); } catch (err) { OT.orders = []; otSync(); }
 
   $('#otDemoBtn').addEventListener('click', () => otPlace(otSampleSnap()));
-  function puTarget() { const c = OT.o; if (c && c.kind === 'pickup' && !c.cancelled && c.accepted && !c.placing) return c; return OT.orders.find(o => o.kind === 'pickup' && otActive(o) && o.accepted && !o.placing) || null; }
+  function puTarget() { const c = OT.o; if (c && c.kind === 'pickup' && otActive(c) && c.accepted && !c.placing) return c; return OT.orders.find(o => o.kind === 'pickup' && otActive(o) && o.accepted && !o.placing) || null; }
   function puCtrlSync() { const box = document.getElementById('puCtrl'), lbl = document.getElementById('puCtrlLbl'); if (!box) return; const o = puTarget();
-    lbl.textContent = o ? `Store side · ${o.no}: tap a store to move it to its next status` : 'Per-store pick-up controls appear here once a pick-up order is confirmed (try the sample above).';
-    box.innerHTML = o ? o.rests.map((r, i) => { const st = otPuSt(r); return `<button data-puc="${i}" data-no="${o.no}"${st === 'pickedup' ? ' disabled' : ''}>${esc(r.name)} · ${st === 'preparing' ? 'finished preparing → For Pickup' : st === 'ready' ? 'confirm pickup → Picked up' : 'Picked up ✓'}</button>`; }).join('') : ''; }
-  $('#puCtrl').addEventListener('click', e => { const b = e.target.closest('[data-puc]'); if (!b || b.disabled) return; const o = otByNo(b.dataset.no), i = +b.dataset.puc; if (!o) return;
-    otPuSet(o, i, otPuSt(o.rests[i]) === 'preparing' ? 'ready' : 'pickedup'); puCtrlSync(); });
+    lbl.textContent = o ? `Store side · ${o.no}: move the pick-up to its next status` : 'Pick-up status controls appear here once a pick-up order is confirmed (try the sample above).';
+    box.innerHTML = !o ? '' : o.view <= 1 ? `<button data-pun="2" data-no="${o.no}">Order is ready → Ready for pickup</button>` : `<button data-pun="3" data-no="${o.no}">Customer collected → Picked up</button>`; }
+  $('#puCtrl').addEventListener('click', e => { const b = e.target.closest('[data-pun]'); if (!b) return; const o = otByNo(b.dataset.no); if (!o || o.cancelled) return;
+    clearTimeout(o.puT); clearTimeout(o.advT); o.accepted = true; o.view = +b.dataset.pun; if (o.view === otLast(o)) o.time = otNowT();
+    otChanged(o); toast(o.view === 2 ? `${o.no} is ready for pickup` : `${o.no} picked up · removed from Active orders`); puCtrlSync(); });
   setTimeout(puCtrlSync);
   $('#otPuDemoBtn').addEventListener('click', () => {
-    const parts = [['Burger King', [['Whopper Jr.', 2, 'Deluxe Cheeseburger']], 'ready'], ['Jollibee', [['1-pc Fried Chicken with Rice', 2, 'Chickenjoy Meal']], 'preparing'], ['Chowking', [['Chicken Yakitori Rice', 2, 'Lauriat Meal']], 'ready']];
-    const rests = parts.map(([n, picks, st]) => ({ name: n, img: brandByName(n).img, lines: otLines(n, picks), st })), sub = rests.reduce((a, r) => a + r.lines.reduce((c, l) => c + l.p * l.q, 0), 0);
-    OT.orders.filter(x => x.no === OT_SAMPLE.no).forEach(x => { clearTimeout(x.acceptT); clearTimeout(x.advT); x.rests.forEach(r => clearTimeout(r.t)); });
+    const parts = [['Burger King', [['Whopper Jr.', 2, 'Deluxe Cheeseburger']]], ['Jollibee', [['1-pc Fried Chicken with Rice', 2, 'Chickenjoy Meal']]], ['Chowking', [['Chicken Yakitori Rice', 2, 'Lauriat Meal']]]];
+    const rests = parts.map(([n, picks]) => ({ name: n, img: brandByName(n).img, lines: otLines(n, picks) })), sub = rests.reduce((a, r) => a + r.lines.reduce((c, l) => c + l.p * l.q, 0), 0);
+    OT.orders.filter(x => x.no === OT_SAMPLE.no).forEach(x => { clearTimeout(x.acceptT); clearTimeout(x.advT); clearTimeout(x.puT); });
     OT.orders = OT.orders.filter(x => x.no !== OT_SAMPLE.no);
-    const o = { kind: 'pickup', cat: 'food', rests, mall: 'SM Mall of Asia', addr: OT_SAMPLE.addr, addrLbl: 'Home', pay: OT_SAMPLE.pay, sub, fee: 0, disc: 0, vch: '', grand: sub, no: OT_SAMPLE.no, date: actNow(), view: 1,
-      accepted: true, cancelled: false, arrived: false, placing: false, rk: 0, rd: 0, rate: 0, chat: null, cxAt: '', acceptT: 0, advT: 0, acceptAt: 0, acceptLeft: 0 };
-    otPuView(o); OT.orders.unshift(o); if (OT.o === o) OT.o = null; otOpen(o); toast(`Sample pick-up · 3 stores under ${o.no}`);
+    const o = { kind: 'pickup', cat: 'food', rests, mall: 'SM Mall of Asia', addr: OT_SAMPLE.addr, addrLbl: 'Home', pay: OT_SAMPLE.pay, sub, fee: 0, disc: 0, vch: '', grand: sub, no: OT_SAMPLE.no, date: actNow(), view: 0,
+      accepted: false, cancelled: false, arrived: false, placing: false, rk: 0, rd: 0, rate: 0, chat: null, cxAt: '', acceptT: 0, advT: 0, acceptAt: 0, acceptLeft: 0 };
+    OT.orders.unshift(o); if (OT.o === o) OT.o = null; otOpen(o); otArm(o, OT_ACCEPT_MS); toast(`Sample pick-up · 3 stores under ${o.no} · confirming`);
   });
   $('#otAcceptBtn').addEventListener('click', () => {
     const o = OT.orders.find(x => !x.accepted && !x.cancelled && !x.placing);
