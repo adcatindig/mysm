@@ -969,6 +969,7 @@
   .rp-head{position:absolute;z-index:6;left:0;top:0;width:100%;height:calc(var(--sat) + 56px);transition:background .2s,box-shadow .2s}
   .rp-head.solid{background:#fff}
   .rp-bar{position:absolute;top:calc(var(--sat) + 8px);left:16px;right:16px;display:flex;gap:12px;align-items:center}
+  #rpHead .rp-bar{gap:8px}
   .rp-bar .ttl{flex:1;min-width:0;font:500 16px/1.2 var(--dm);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
   .rp-bar .glass svg{stroke:#fff;transition:stroke .2s}
   .rp-mode{height:40px;padding:0 12px 0 16px;border-radius:100px;display:flex;align-items:center;gap:6px;color:#fff;font:400 14px/1 var(--hn);
@@ -999,7 +1000,7 @@
   .rp-banner i.closed{background:#444;color:#fff}
   .rp-pu-note{position:relative;z-index:1;display:flex;align-items:flex-start;gap:8px;margin:12px 20px 0;padding:10px 12px;border-radius:12px;background:#fff4d1;color:#8a5a00;font:400 13px/1.4 var(--hn)}
   .rp-pu-note[hidden]{display:none}.rp-pu-note b{font-weight:600}.rp-pu-note svg{margin-top:1px}
-  #rpOv.no-orders .add,#rpOv.no-orders .step .inc{filter:grayscale(1);opacity:.45}
+  #rpOv.no-orders .add,#rpOv.no-orders .step .inc,#rpOv.cv-down .add,#rpOv.cv-down .step .inc,#sdbOv.cv-down .add,#sdbOv.cv-down .step .inc{filter:grayscale(1);opacity:.45}
   .rp-banner i{display:inline-block;margin-top:10px;height:28px;padding:0 16px;border-radius:30px;background:var(--blue-strong);color:#fff;font:500 13px/28px var(--hn);font-style:normal}
   #rpChips{position:sticky;top:calc(var(--sat) + 56px);z-index:4;background:#fff;padding-top:24px}
   #rpChips.stuck{padding-top:12px}
@@ -1290,6 +1291,7 @@
   .lp-closed:empty{display:none}
   .lp-closed{margin:0 20px 16px}
   .lp-closed .co-note{margin:0}
+  .lp-closed.rp-closed{position:relative;z-index:1;margin:12px 20px 0}
   .co-foot .co-note.cap{margin:0 0 8px;padding:8px 12px}
   .co-switch{flex:none;height:28px;padding:0 12px;border-radius:48px;background:#a52121;color:#fff;font:500 12px/28px var(--dm)}
   .co-tabs button.dis,.co-mini .seg button.dis{color:#b8bec8;text-decoration:line-through}
@@ -2504,9 +2506,9 @@
         <section class="ao-sec" id="aoHome" hidden aria-label="Active orders"><div class="sec-head"><h2>Active orders</h2><button class="see-all ao-see">See all</button></div><div class="ao-row" role="list"></div></section>
         <section class="hm-deals" id="hmDeals" aria-labelledby="hmDealsT"><div class="sec-head"><h2 id="hmDealsT">Deals at SM Malls</h2><button class="see-all" id="hmDealsAll">See all</button></div><div class="row hd-row" id="hmDealsRow"></div></section>
         <section class="hm-deals hm-fr" id="hmFeat" aria-labelledby="hmFeatT"><div class="sec-head"><h2 id="hmFeatT">Featured Restaurants</h2><button class="see-all" id="hmFeatAll">See all</button></div><div class="row hd-row" id="hmFeatRow"></div></section>
+        <section class="hm-deals hm-ev" id="hmEvents" aria-labelledby="hmEventsT"><div class="sec-head"><h2 id="hmEventsT">Happening at SM Malls</h2><button class="see-all" id="hmEventsAll">See all</button></div><div class="row hd-row" id="hmEventsRow"></div></section>
         <section class="hm-deals hm-bm" id="hmBeyond" aria-labelledby="hmBeyondT"><div class="sec-head"><h2 id="hmBeyondT">Beyond Malling</h2><button class="see-all" id="hmBeyondAll">See all</button></div><div class="row hd-row" id="hmBeyondRow"></div></section>
         <section class="hm-deals hm-shop" id="hmShop" aria-labelledby="hmShopT"><div class="sec-head"><h2 id="hmShopT">Shop at SM Malls</h2><button class="see-all" id="hmShopAll">See all</button></div><div class="row hd-row" id="hmShopRow"></div></section>
-        <section class="hm-deals hm-ev" id="hmEvents" aria-labelledby="hmEventsT"><div class="sec-head"><h2 id="hmEventsT">Happening at SM Malls</h2><button class="see-all" id="hmEventsAll">See all</button></div><div class="row hd-row" id="hmEventsRow"></div></section>
       </div>
     </div>
     <header class="header hm-head" id="hmHead">
@@ -2971,6 +2973,7 @@
       <div class="rp-hero" id="rpHero"><img id="rpHeroImg" alt=""></div>
       <div class="rp-banner"><img id="rpLogo" alt=""><div class="t"><div class="rp-nm"><b id="rpName"></b><i id="rpPo" class="po" hidden>Store Pick-up only</i></div><small id="rpSub"></small><i id="rpHours"></i></div></div>
       <div class="rp-pu-note" id="rpPuNote" hidden></div>
+      <div class="lp-closed rp-closed" id="rpDown"></div>
       <div class="fl-chips" id="rpChips"></div>
       <div class="rp-vouchers" id="rpVouchers"></div>
       <div id="rpBody"></div>
@@ -2982,6 +2985,7 @@
         <button class="ttl" id="rpTtl"><small id="rpTitleMall"></small><b id="rpTitle"></b></button>
         <button class="rp-mode" id="rpMode"><span id="rpModeLbl">Delivery</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
         <button class="glass" id="rpSearch" aria-label="Search menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4-4"/></svg></button>
+        <button class="glass" id="rpShare" aria-label="Share"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
       </div>
     </div>
     <div class="rp-dim" id="rpDim"></div>
@@ -3106,6 +3110,7 @@
     <div class="fl-scroll rp-scroll" id="sdbScroll">
       <div class="rp-hero" id="sdbHero"><img id="sdbHeroImg" alt=""></div>
       <div class="rp-banner"><span class="nb-logo img" id="sdbLogo"><img alt=""></span><div class="t"><div class="rp-nm"><b id="sdbName"></b></div><small id="sdbSub"></small><span class="nb-rate sdb-avail" id="sdbAvail"></span><i id="sdbBadge">Same-day delivery</i></div></div>
+      <div class="lp-closed rp-closed" id="sdbDown"></div>
       <p class="nb-intro" id="sdbIntro"></p>
       <div class="cat-stick" id="sdbStick"><div class="fl-chips" id="sdbChips"></div><div class="sub-chips" id="sdbSubs" role="tablist" aria-label="Filter"></div></div>
       <div id="sdbBody"></div>
@@ -3117,6 +3122,7 @@
         <button class="glass" id="sdbBack" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <button class="ttl" id="sdbTtl"><small>Shop Same-day</small><b id="sdbTitle"></b></button>
         <button class="glass" id="sdbSearch" aria-label="Search this brand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4-4"/></svg></button>
+        <button class="glass" id="sdbShare" aria-label="Share"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
       </div>
     </div>
     <div class="rp-foot sd-foot" id="sdbFoot"><button class="rp-cart" id="sdbCart"><span class="l"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span id="sdbCartTxt"></span></span><b id="sdbCartSum"></b></button><button class="sd-cartic" id="sdbCartIc" aria-label="Shop cart"><img src="assets/svc-sameday.webp" alt=""><span class="badge" id="sdbCartIcN"></span></button></div>
@@ -3652,6 +3658,7 @@
   const HERO_BRAND = { "McDonald's": 'hero-mcdo', "Dunkin'": 'hero-dunkin', 'CoCo Fresh Tea': 'hero-coco', 'Burger King': 'hero-bk', 'Mang Inasal': 'hero-inasal', 'Greenwich': 'hero-greenwich', 'Red Ribbon': 'hero-redribbon', 'Dairy Queen': 'hero-dq' };
   const HERO_BY = { Sandwiches: 'sub-footlong', Burgers: 'burger', Chicken: 'chicken', Filipino: 'inasal', Pizza: 'pizza', Asian: 'ramen', Cakes: 'cake', Drinks: 'milktea' };
   const rp = { it: null, mall: null, mode: 'delivery', items: [], qty: {} };
+  const CV_DOWN = new Set();
   const FCART = {};
   const bucketKey = (mode = rp.mode, mall = rp.mall) => 'mall|' + (mall ? mall.name : 'SM Supermalls');
   const restLines = () => { const b = FCART[bucketKey()]; return (b && b.rests[rp.it.name] && b.rests[rp.it.name].lines) || {}; };
@@ -3890,13 +3897,14 @@
     rpPuSync();
     $('#rpOv').classList.toggle('no-orders', st8 !== 'open');
     if (st8 !== 'open') $('#rpDeal').classList.remove('on');
+    if (rp.it && CV_DOWN.has(rp.it.name)) { el.className = 'closed'; el.textContent = 'Closed for maintenance'; $('#rpDeal').classList.remove('on'); }
     rpFoot();
   };
   const openRestPage = (it, mall, how) => {
     $('#rpDeal').classList.remove('on');
     rp.it = it; rp.mall = mall; rp.mode = it.pickupOnly || service.food === 'pickup' || /pick/i.test(how || '') ? 'pickup' : 'delivery';
     if (it.pickupOnly && !/pick/i.test(how || '')) setTimeout(() => toast(`${it.name} is available for Store Pick-up only`), 400);
-    renderRp();
+    renderRp(); cvDownNote();
     $('#rpScroll').scrollTop = 0; $('#rpHead').classList.remove('solid'); $('#rpChips').classList.remove('stuck'); $('#rpMenu').classList.remove('on'); $('#rpMode').classList.remove('open');
     $('#rpOv').classList.add('on'); sbSync();
     const k = 'rest:' + it.name; skeleton(k, [$('#rpOv')], 1100);
@@ -4076,9 +4084,10 @@
     $('#pdGroups').innerHTML = pd.groups.map(g => `<div class="pd-sec"><h4>${g.title}${g.req ? '<i class="req">Required</i>' : ''}</h4><p>${g.sub}</p>
       ${g.opts.map(([o, p], i) => { const on = (pd.sel[g.id] || []).includes(i); return `<button class="pd-opt${on ? ' on' : ''}" data-g="${g.id}" data-i="${i}"><span class="${g.type === 'radio' ? 'pd-rd' : 'co-cb'}${on ? ' on' : ''}">${g.type === 'radio' ? '' : CHECK}</span><span class="l">${o}</span><em>${p ? '+' + peso(p) : 'Free'}</em></button>`; }).join('')}</div>`).join('');
     const ck = pd.edit ? co.key : bucketKey(), cartN = FCART[ck] ? bucketCount(FCART[ck]) : 0, bd = $('#pdBadge'); bd.textContent = cartN; bd.classList.toggle('on', cartN > 0);
-    const btn = $('#pdAdd'), blk = ord !== 'open', ok = pdReady() && !blk;
+    const dn = !pd.edit && rp.it && CV_DOWN.has(rp.it.name) && $('#rpOv').classList.contains('on');
+    const btn = $('#pdAdd'), blk = ord !== 'open' || dn, ok = pdReady() && !blk;
     btn.disabled = !ok;
-    $('#pdAddTxt').textContent = blk ? (ord === 'closed' ? 'Mall closed' : 'Not accepting orders') : !pdReady() ? 'Select required options' : `${pd.edit ? 'Update item' : 'Add to cart'} • ${peso(pdTotal() * pd.q)}`;
+    $('#pdAddTxt').textContent = dn ? 'Closed for maintenance' : blk ? (ord === 'closed' ? 'Mall closed' : 'Not accepting orders') : !pdReady() ? 'Select required options' : `${pd.edit ? 'Update item' : 'Add to cart'} • ${peso(pdTotal() * pd.q)}`;
     $('#pdAddSum').textContent = '';
     { const m = pd.edit ? coBucket().mall : rp.mall; $('#pdHrs').innerHTML = m ? coHoursNote(m, m.name) : ''; }
     $('#pdQ').textContent = pd.q; $('#pdQty .dec').disabled = pd.q <= 1; $('#pdQty .inc').disabled = pd.q >= 99;
@@ -4121,6 +4130,8 @@
     pd.q = Math.max(1, Math.min(99, pd.q + (b.classList.contains('dec') ? -1 : 1))); renderPD();
   });
   $('#pdShare').addEventListener('click', () => toast('Share link copied'));
+  $('#sdbShare').addEventListener('click', () => toast(`Link to ${sdb.nm || 'this store'} copied`));
+  $('#rpShare').addEventListener('click', () => toast(`Link to ${rp.it ? rp.it.name : 'this restaurant'} copied`));
   $('#pdCartBtn').addEventListener('click', () => { if (pd.edit) return closePD(); const b = FCART[bucketKey()]; if (!b) return toast('Your cart is empty'); closePD(); openCheckout(bucketKey(), rp.it.name); });
   $('#pdGroups').addEventListener('click', e => {
     const o = e.target.closest('.pd-opt'); if (!o) return;
@@ -5148,7 +5159,7 @@
   const coNote = n => { const m = n.match(/“(.*)”/); return m ? m[1] : ''; };
   const coName = n => n.replace(/,?\s*“.*”/, '').replace(/ · $/, '');
   const coItem = (rn, n, l) => `<div class="co-row${l.oos || l.puHold ? ' oos' : ''}${co.sel.has(rn) && !l.off ? '' : ' ioff'}" data-r="${rn}" data-n="${n}"><button class="co-del">Remove</button>
-    <div class="co-item"><button class="co-cb co-icb${co.sel.has(rn) && !l.off && !l.oos && !l.puHold ? ' on' : ''}" data-isel="${rn}" data-in="${n}" aria-label="Include ${coName(n)}"${l.oos || l.puHold ? ' disabled' : ''}>${CHECK}</button><img src="${PH(l.img)}" alt=""><div class="t"><span>${coName(n)}${l.pu ? '<i class="co-pu">Pick-up only</i>' : ''}</span>${l.oos ? '<i class="cv-tag cv-it">Out of stock</i>' : ''}${vItemTag('food', n, l)}${coNote(n) ? `<small class="co-inote">“${coNote(n)}”</small>` : ''}<button class="co-edit">Edit</button></div>
+    <div class="co-item"><button class="co-cb co-icb${co.sel.has(rn) && !l.off && !l.oos && !l.puHold ? ' on' : ''}" data-isel="${rn}" data-in="${n}" aria-label="Include ${coName(n)}"${l.oos ? ' disabled' : l.puHold ? ' aria-disabled="true"' : ''}>${CHECK}</button><img src="${PH(l.img)}" alt=""><div class="t"><span>${coName(n)}${l.pu ? '<i class="co-pu">Pick-up only</i>' : ''}</span>${l.oos ? '<i class="cv-tag cv-it">Out of stock</i>' : ''}${vItemTag('food', n, l)}${coNote(n) ? `<small class="co-inote">“${coNote(n)}”</small>` : ''}<button class="co-edit">Edit</button></div>
     <div class="r"><em>${peso(l.p * l.q)}</em><div class="qbox${co.open === rn + '|' + n ? ' open' : ''}" data-q="${rn}|${n}"><button class="dec" aria-label="Remove one">${MINUS}</button><b>${l.q}</b><button class="inc" aria-label="Add one">${PLUS}</button><i class="spin"></i></div></div></div></div>`;
   const coSug = (rn, r) => {
     const have = new Set(Object.entries(r.lines).flatMap(([k, l]) => [l.base, k.split(' · ')[0]])), seen = new Set();
@@ -5201,7 +5212,7 @@
     setTimeout(() => { if (!$('#coOv').classList.contains('on')) { co.rnote = ''; co.pnote = ''; co.inv = { on: false, name: '', tin: '', addr: '' }; co.invErr = false; } });
   }, true);
   $('#coScroll').addEventListener('click', e => {
-    const cb = e.target.closest('[data-isel]'); if (!cb || cb.disabled) return;
+    const cb = e.target.closest('[data-isel]'); if (!cb || cb.disabled || cb.getAttribute('aria-disabled') === 'true') return;
     e.stopPropagation();
     const b = coBucket(), grp = b.rests || b.stores, sn = cb.dataset.isel, st0 = grp && grp[sn]; if (!st0) return;
     if (st0.down) return toast(`${sn} isn't operating right now · remove it or order later`);
@@ -5466,9 +5477,11 @@
   };
   $('#coDlg').addEventListener('click', e => { if (e.target.closest('[data-cv-rm]')) { $('#coDlg').classList.remove('on'); cvRemove(); } else if (e.target.closest('[data-cv-keep]')) $('#coDlg').classList.remove('on'); });
   $('#coDlg').addEventListener('click', e => {
+    if (e.target.closest('[data-act="topick"]')) { $('#coDlg').classList.remove('on'); coSwitchMode('pickup'); }
     if (e.target.id === 'coDlg' || e.target.closest('.ok')) return $('#coDlg').classList.remove('on');
     const o = e.target.closest('[data-pay]'); if (o) { co.pay = o.dataset.pay; co.payChosen = true; $('#coDlg').classList.remove('on'); renderCheckout(); }
     if (e.target.closest('[data-act="nopo"]')) { $('#coDlg').classList.remove('on'); coSwitchMode('delivery'); }
+    if (e.target.closest('[data-act="keepdel"]')) $('#coDlg').classList.remove('on');
   });
   $('#coBack').addEventListener('click', () => {
     const tab = co.kind === 'shop' ? 'shop' : co.kind === 'nw' ? 'nationwide' : 'food';
@@ -5505,6 +5518,14 @@
       const l = r.lines[x.n] || (r.lines[x.n] = { p: x.p, img: x.img, q: 0, base: x.n, ...(x.pu ? { pu: true } : {}) }); l.q += 1;
       if (!co.sel.has(sg.dataset.sug) && co.sel.size < 3) co.sel.add(sg.dataset.sug);
       syncFood(); renderCheckout(); return toast(`Added · ${x.n}`);
+    }
+    const hold = !t.closest('.co-del') && (t.closest('.co-row') || t.closest('.co-rest.down'));
+    if (hold && coBucket().mode !== 'pickup') {
+      const b = coBucket(), r = b.rests[hold.dataset.r], l = r && hold.dataset.n ? r.lines[hold.dataset.n] : null;
+      if (r && (r.puHold || (l && l.puHold))) {
+        const nm = r.puHold ? r.it.name : coName(hold.dataset.n), img = r.puHold ? r.it.img : PH(l.img);
+        return coDialog(`<img src="${img}" alt="" style="border-radius:16px;object-fit:cover"><h4>${nm} is for Store Pick-up only</h4><p>${nm} can't be delivered. Switch to Store Pick-up at ${b.mall ? b.mall.name : 'the mall'} to include it in this order.</p><button class="ok" data-act="topick">Switch to Store Pick-up</button><button class="alt" data-act="keepdel">Keep Delivery</button>`);
+      }
     }
     const qn = t.closest('.qbox.open b');
     if (qn) {
@@ -5740,8 +5761,28 @@
   $('#collColor').addEventListener('input', e => collSetColor(e.target.value));
   $('#collSw').addEventListener('click', e => { const b = e.target.closest('button'); if (b) collSetColor(b.dataset.c); });
   $('#collReset').addEventListener('click', () => { const els = [$('#flColl'), $('#ofColl')], clr = () => els.forEach(el => ['--coll-a', '--coll-m', '--coll-b'].forEach(k => el.style.removeProperty(k))); clr(); els.forEach(el => el.classList.remove('light')); collSetColor('#c23d06'); clr(); });
+  const cvDownTxt = n => `<div class="co-note cap">${CLOCK}<span><b>Closed due to maintenance</b>${n} is temporarily closed for maintenance. You can still browse, but you can't add items until it reopens.</span></div>`;
+  function cvDownNote() {
+    const a = rp.it && CV_DOWN.has(rp.it.name), b = sdb.nm && CV_DOWN.has(sdb.nm);
+    $('#rpDown').innerHTML = a ? cvDownTxt(sEsc(rp.it.name)) : '';
+    $('#sdbDown').innerHTML = b ? cvDownTxt(sEsc(sdb.nm)) : '';
+    $('#rpOv').classList.toggle('cv-down', !!a); $('#sdbOv').classList.toggle('cv-down', !!b);
+    if (rp.it) rpHoursSync();
+  }
+  document.addEventListener('click', e => {
+    if (!CV_DOWN.size) return;
+    const t = e.target; let nm = null;
+    const on = id => $(id).classList.contains('on');
+    if (t.closest('#rpOv .add, #rpOv .inc') && rp.it && CV_DOWN.has(rp.it.name)) nm = rp.it.name;
+    else if (t.closest('#pdAdd') && on('#rpOv') && rp.it && CV_DOWN.has(rp.it.name)) nm = rp.it.name;
+    else if (t.closest('#spAdd') && sp.x && CV_DOWN.has(sp.x.br)) nm = sp.x.br;
+    else { const pc = t.closest('[data-sd]'); if (pc && t.closest('.add, .inc')) { const x = prodOf(pc.dataset.sd); if (x && CV_DOWN.has(x.br)) nm = x.br; } }
+    if (!nm) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    toast(`${nm} is closed for maintenance · you can't add items`);
+  }, true);
   $$('.proto-ctrl [data-cv]').forEach(btn => btn.addEventListener('click', () => {
-    const m = btn.dataset.cv; $$('.proto-ctrl [data-cv]').forEach(x => x.classList.toggle('on', x === btn));
+    const m = btn.dataset.cv; CV_DOWN.clear(); $$('.proto-ctrl [data-cv]').forEach(x => x.classList.toggle('on', x === btn));
     const all = [...Object.values(FCART).map(b => b.rests), ...Object.values(SCART).map(b => b.stores)];
     all.forEach(box => Object.values(box).forEach(r => { delete r.down; Object.values(r.lines).forEach(l => delete l.oos); }));
     if (m !== 'off') {
@@ -5750,9 +5791,9 @@
       const pickB = store => Object.values(store).sort((a, b) => Object.keys(b.rests || b.stores).length - Object.keys(a.rests || a.stores).length)[0];
       [pickB(FCART), pickB(SCART)].forEach(b => { if (!b) return; const rs = Object.values(b.rests || b.stores);
         if (m === 'oos' || m === 'both') { const l = Object.values(rs[0].lines)[0]; if (l) l.oos = true; }
-        if ((m === 'down' || m === 'both') && rs.length > 1) rs[rs.length - 1].down = true; });
+        if ((m === 'down' || m === 'both') && rs.length > 1) { rs[rs.length - 1].down = true; CV_DOWN.add(Object.keys(b.rests || b.stores).pop()); } });
     }
-    syncFood(); syncShop(); if ($('#cpOv').classList.contains('on')) renderCart(); if ($('#coOv').classList.contains('on')) { renderCheckout(); cvCheck(0); }
+    syncFood(); syncShop(); cvDownNote(); if ($('#cpOv').classList.contains('on')) renderCart(); if ($('#coOv').classList.contains('on')) { renderCheckout(); cvCheck(0); }
     toast(m === 'off' ? 'Cart validation: everything available' : 'Cart validation on · open My Cart, then a Food or Shop cart to see it');
   }));
   // Order confirmation (prototype control): "Confirm your order" opens a summary sheet laid out like tracking, where the order is placed
@@ -6336,8 +6377,9 @@
   const spMissing = () => sdOpts(sp.x).filter(([t]) => !sp.sel[t]).map(([t]) => t);
   const spSyncAdd = () => {
     const miss = spMissing(), hide = !sp.x.nw && sdNoPrice() && sdCtx.mall === undefined;
-    $('#spAdd').classList.toggle('off', miss.length > 0);
-    $('#spAddTxt').textContent = miss.length ? 'Select ' + miss.map(t => t.toLowerCase()).join(' & ') : `${sdCtx.edit ? 'Update item' : 'Add to cart'}${hide ? '' : ' • ' + peso(sp.x.p * sp.q)}`;
+    const dn = !sdCtx.edit && sp.x && CV_DOWN.has(sp.x.br);
+    $('#spAdd').classList.toggle('off', miss.length > 0 || dn);
+    $('#spAddTxt').textContent = dn ? 'Closed for maintenance' : miss.length ? 'Select ' + miss.map(t => t.toLowerCase()).join(' & ') : `${sdCtx.edit ? 'Update item' : 'Add to cart'}${hide ? '' : ' • ' + peso(sp.x.p * sp.q)}`;
     $('#spAddSum').textContent = '';
     { let m = null, h = '';
       if (!sp.x.nw && loc.at) {
@@ -7348,7 +7390,7 @@
     const lg = $('#sdbLogo'); lg.className = st[1] ? 'nb-logo img' : 'nb-logo'; lg.innerHTML = st[1] ? `<img src="assets/${st[1]}.webp" alt="${sEsc(nm)}">` : `<b>${sEsc(nm)}</b>`;
     $('#sdbName').textContent = nm; $('#sdbTitle').textContent = nm;
     $('#sdbIntro').textContent = SDB_INTRO[nm] || `${st[3]} from ${nm}, delivered the same day from SM malls near you.`;
-    renderSDB(); sdbFoot(); $('#sdbScroll').scrollTop = 0; $('#sdbHead').classList.remove('solid');
+    renderSDB(); sdbFoot(); cvDownNote(); $('#sdbScroll').scrollTop = 0; $('#sdbHead').classList.remove('solid');
     $('#sdbOv').classList.add('on'); sbSync();
   };
   $('#sdbBack').addEventListener('click', () => { $('#sdbOv').classList.remove('on'); sbSync(); });
