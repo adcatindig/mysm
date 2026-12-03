@@ -6003,7 +6003,7 @@
   const sdAvail = x => ({ name: 'sd:' + x.id, malls: x.malls || Math.round(6 + hsh('sd-stock:' + x.id) * 60) });
   const sdHere = x => { const c = carriers(sdAvail(x)); return !c || c.length > 0; };
   const sdCard = x => { const q = sdQ(x.id);
-    return `<div class="pc" data-sd="${x.id}"><div class="ph"><img src="assets/${x.img}.webp" alt="" loading="lazy">${x.old ? `<i class="sd-sale">${sdTag(x)}</i>` : ''}${vItemPill('shop', x.id)}${q
+    return `<div class="pc" data-sd="${x.id}"><div class="ph"><img src="assets/${x.img}.webp" alt="" loading="lazy">${x.old ? `<i class="sd-sale">${sdTag(x)}</i>` : vItemPill('shop', x.id)}${q
       ? `<div class="step"><button class="dec" aria-label="Remove one">${MINUS}</button><b>${q}</b><button class="inc" aria-label="Add one">${PLUS}</button></div>`
       : sdNoMall() ? '' : `<button class="add" aria-label="Add">${PLUS}</button>`}</div><span class="pr">${peso(x.p)}${x.old ? `<s class="old">${peso(x.old)}</s>` : ''}</span><span class="nm">${x.n}</span><span class="br">${x.br}</span>${sd.mode !== 'pickup' ? sdArrTag() : ''}${flChip(sdAvail(x))}</div>`; };
   const sdFootKey = () => { if (!fl.mall) return null; const k = sKey(sd.mode, { name: fl.mall }); return SCART[k] ? k : ''; };
