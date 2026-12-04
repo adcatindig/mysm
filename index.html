@@ -8211,8 +8211,10 @@
   $('#hmShop').addEventListener('click', e => {
     const c = e.target.closest('.pc[data-sd]');
     if (c) { if (service.sameday === 'no') return toast(svcNA(SVC_NAME.sameday)); if (e.target.closest('.step b, .qin')) return; const id = c.dataset.sd;
-      if (e.target.closest('.inc')) { hmShopScope(); return sdAdd(id); } if (e.target.closest('.dec')) { hmShopScope(); return sdStep(id, -1); } if (e.target.closest('.step')) return;
-      return hmShopPick(id, () => e.target.closest('.add') ? sdAdd(id) : sdOpen(id)); }
+      const act = e.target.closest('.inc') ? 'inc' : e.target.closest('.dec') ? 'dec' : e.target.closest('.step') ? '' : e.target.closest('.add') ? 'add' : 'open'; if (!act) return;
+      const run = () => act === 'inc' ? (hmShopScope(), sdAdd(id)) : act === 'dec' ? (hmShopScope(), sdStep(id, -1)) : hmShopPick(id, () => act === 'add' ? sdAdd(id) : sdOpen(id));
+      if (!loc.at) { toast('Turn on your location to shop Same-day'); afterAddr = () => { if (service.sameday !== 'no') run(); }; return askLocation(); }
+      return run(); }
     if (e.target.closest('#hmShopAll, #hmShopMore')) {
       if (service.sameday === 'no') return toast(svcNA(SVC_NAME.sameday));
       const page = () => { hmShopScope(); openSD(); };
